@@ -1,0 +1,23 @@
+# Core runtime dependencies
+duckdb>=0.10
+pandas>=2.0
+numpy>=1.26
+
+# Optional dependencies — install the relevant extras instead where possible:
+#   pip install "modern-elt-pipeline[fetch]"         # real GH Archive download
+#   pip install "modern-elt-pipeline[orchestration]" # Dagster asset definitions
+#   pip install "modern-elt-pipeline[dbt]"           # dbt-duckdb adapter
+#   pip install "modern-elt-pipeline[dev]"           # pytest + ruff
+
+# [fetch]
+# requests>=2.31
+
+# [orchestration]
+# dagster>=1.6
+
+# [dbt]
+# dbt-duckdb>=1.7
+
+# [dev]
+# pytest>=8.0
+# ruff>=0.4

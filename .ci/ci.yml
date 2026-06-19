@@ -1,0 +1,32 @@
+# CI configuration — parked pending the GitHub 'workflow' OAuth scope.
+# Paste this file to .github/workflows/ci.yml once the scope is granted.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install core + dev dependencies
+        run: pip install duckdb pandas numpy pytest ruff
+
+      - name: Install package (editable)
+        run: pip install -e . --no-deps
+
+      - name: Lint with ruff
+        run: python -m ruff check src tests
+
+      - name: Run tests
+        run: python -m pytest
